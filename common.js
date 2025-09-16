@@ -26,7 +26,8 @@ const encodeAmpersands = (str) => {
 const bsBgColor = () => {
   const state = getState();
   if (state.plugin_cfgs) {
-    let anyBsThemeCfg = state.plugin_cfgs["any-bootstrap-theme"];
+    let anyBsThemeCfg =
+    state.plugin_cfgs[state.getLayoutPlugin(req?.user).plugin_name];
     if (!anyBsThemeCfg)
       anyBsThemeCfg = state.plugin_cfgs["@saltcorn/any-bootstrap-theme"];
     if (anyBsThemeCfg?.backgroundColorDark)
